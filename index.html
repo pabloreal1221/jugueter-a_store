@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juguetería Feliz - Formulario de Contacto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <h1>Juguetería <span class="highlight">Feliz</span></h1>
+            </div>
+            <p class="tagline">¡Haciendo sonreír a los niños desde 2010!</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-gift"></i> Solicita información sobre nuestros juguetes</h2>
+                    <p>Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas</p>
+                </div>
+
+                <form id="toy-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-circle"></i> Información personal</h3>
+                        
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Nombre completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Ej: María González">
+                            <div class="error-message" id="name-error"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                                <div class="error-message" id="email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Teléfono</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(XXX) XXX-XXXX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-child"></i> Preferencias del niño/a</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age_range"><i class="fas fa-birthday-cake"></i> Rango de edad *</label>
+                                <select id="age_range" name="age_range" required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="0-12 meses">0-12 meses</option>
+                                    <option value="1-3 años">1-3 años</option>
+                                    <option value="3-5 años">3-5 años</option>
+                                    <option value="6-8 años">6-8 años</option>
+                                    <option value="9-12 años">9-12 años</option>
+                                    <option value="Más de 12 años">Más de 12 años</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="toy_type"><i class="fas fa-puzzle-piece"></i> Tipo de juguete *</label>
+                                <select id="toy_type" name="toy_type" required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="Juguetes educativos">Juguetes educativos</option>
+                                    <option value="Juguetes de peluche">Juguetes de peluche</option>
+                                    <option value="Juguetes electrónicos">Juguetes electrónicos</option>
+                                    <option value="Juegos de mesa">Juegos de mesa</option>
+                                    <option value="Juguetes de construcción">Juguetes de construcción</option>
+                                    <option value="Muñecas y figuras de acción">Muñecas y figuras de acción</option>
+                                    <option value="Vehículos y pistas">Vehículos y pistas</option>
+                                    <option value="Juguetes para exteriores">Juguetes para exteriores</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget"><i class="fas fa-money-bill-wave"></i> Presupuesto aproximado *</label>
+                            <select id="budget" name="budget" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="$10 - $50">$10 - $50</option>
+                                <option value="$51 - $100">$51 - $100</option>
+                                <option value="$101 - $200">$101 - $200</option>
+                                <option value="$201 - $500">$201 - $500</option>
+                                <option value="Más de $500">Más de $500</option>
+                                <option value="No tengo un presupuesto definido">No tengo un presupuesto definido</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interest"><i class="fas fa-star"></i> Interés específico *</label>
+                            <select id="interest" name="interest" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="Regalo de cumpleaños">Regalo de cumpleaños</option>
+                                <option value="Regalo navideño">Regalo navideño</option>
+                                <option value="Regalo para el día del niño">Regalo para el día del niño</option>
+                                <option value="Juguete educativo para desarrollo">Juguete educativo para desarrollo</option>
+                                <option value="Juguete para entretenimiento">Juguete para entretenimiento</option>
+                                <option value="Para colección">Para colección</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-comment-dots"></i> Mensaje adicional</h3>
+                        
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-edit"></i> Cuéntanos más detalles o preguntas específicas *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Ej: Busco un juguete educativo para mi hijo de 4 años que le ayude con los números y letras. Me interesa que sea seguro y divertido..."></textarea>
+                            <div class="error-message" id="message-error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-notice">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Al enviar este formulario, aceptas que nos contactemos contigo para ofrecerte asistencia personalizada con tu selección de juguetes.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Enviar solicitud
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            <i class="fas fa-redo"></i> Limpiar formulario
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="info-sidebar">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Envío rápido</h3>
+                    <p>Entrega en 24-48 horas en la ciudad</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Juguetes seguros</h3>
+                    <p>Certificados y aptos para cada edad</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Asesoramiento experto</h3>
+                    <p>Nuestros especialistas te ayudarán a elegir</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Regalo especial</h3>
+                    <p>Obsequio sorpresa en cada compra mayor a $100</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 Juguetería Feliz. Todos los derechos reservados.</p>
+            <p class="contact-info">
+                <i class="fas fa-map-marker-alt"></i> Av. Juguete 123, Ciudad Feliz | 
+                <i class="fas fa-phone"></i> (123) 456-7890 | 
+                <i class="fas fa-envelope"></i> info@jugueteriafeliz.com
+            </p>
+        </footer>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>¡Solicitud enviada con éxito!</h2>
+            <p>Hemos recibido tu información y nos pondremos en contacto contigo en menos de 24 horas.</p>
+            <p>Revisa tu correo electrónico para confirmar los detalles de tu solicitud.</p>
+            <button id="close-modal" class="btn-modal">Aceptar</button>
+        </div>
+    </div>
+
+    <div id="error-modal" class="modal">
+        <div class="modal-content error">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h2>Error al enviar</h2>
+            <p id="error-message">Ha ocurrido un problema al enviar tu solicitud. Por favor, inténtalo de nuevo.</p>
+            <button id="close-error-modal" class="btn-modal">Intentar nuevamente</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
